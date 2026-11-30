@@ -17,6 +17,7 @@ rust = "1.99"
 uv = "latest"
 
 [settings]
+idiomatic_version_file_enable_tools = ["rust"]
 
 [settings.npm]
 package_manager = "bun"
