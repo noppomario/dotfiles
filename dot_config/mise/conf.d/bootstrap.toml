@@ -4,7 +4,6 @@ min_version = "2026.11.14"
 [bootstrap.dnf.repos]
 ghostty = { copr = "scottames/ghostty" }
 mise = { copr = "jdxcode/mise" }
-nautilus-open-any-terminal = { copr = "monkeygold/nautilus-open-any-terminal" }
 uti = { copr = "noppomario/uti" }
 
 [bootstrap.packages]
@@ -26,7 +25,6 @@ uti = { copr = "noppomario/uti" }
 "dnf:gnome-tweaks" = "latest"
 "dnf:google-chrome-stable" = "latest"
 "dnf:ibus-mozc" = "latest"
-"dnf:nautilus-open-any-terminal" = "latest"
 "dnf:onedrive" = "latest"
 "dnf:uti" = "latest"
 "dnf:uti-daemon" = "latest"

@@ -19,8 +19,3 @@ editor=org.gnome.TextEditor
 gsettings set $editor show-line-numbers true
 gsettings set $editor highlight-current-line true
 gsettings set $editor show-map true
-
-terminal=com.github.stunkymonkey.nautilus-open-any-terminal
-gsettings set $terminal terminal ghostty
-gsettings set $terminal new-tab true
-gsettings set $terminal keybindings '<Ctrl><Alt>t'
