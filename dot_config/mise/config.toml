@@ -13,7 +13,7 @@ node = "26"
 "npm:yarn" = "latest"
 "pipx:pyright" = "latest"
 python = "3.14"
-rust = "1.99"
+rust = { version = "1.99", components = ["rust-analyzer", "rust-src"] }
 uv = "latest"
 
 [settings]
