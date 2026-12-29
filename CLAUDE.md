@@ -43,10 +43,10 @@ bash ./test-chezmoi.sh
 
 Version pinning strategy for tools in `dot_config/mise/config.toml`:
 
-| Category          | Policy          | Examples                            |
-| ----------------- | --------------- | ----------------------------------- |
-| Language runtimes | Pin major.minor | `python`, `node`, `go`, `rust`      |
-| CLI tools         | Use latest      | `chezmoi`, `uv`, `markdownlint-cli2`|
+| Category          | Policy          | Examples                       |
+| ----------------- | --------------- | ------------------------------ |
+| Language runtimes | Pin major.minor | `python`, `node`, `go`, `rust` |
+| CLI tools         | Use latest      | `atuin`, `chezmoi`, `uv`       |
 
 Notes:
 

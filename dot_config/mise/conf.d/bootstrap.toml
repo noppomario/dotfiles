@@ -2,7 +2,6 @@
 min_version = "2026.11.14"
 
 [bootstrap.dnf.repos]
-ghostty = { copr = "scottames/ghostty" }
 mise = { copr = "jdxcode/mise" }
 uti = { copr = "noppomario/uti" }
 
@@ -20,7 +19,6 @@ uti = { copr = "noppomario/uti" }
 "dnf:zoxide" = "latest"
 # Desktop
 "dnf:code-insiders" = "latest"
-"dnf:ghostty" = "latest"
 "dnf:gnome-shell-extension-uti" = "latest"
 "dnf:gnome-tweaks" = "latest"
 "dnf:google-chrome-stable" = "latest"
