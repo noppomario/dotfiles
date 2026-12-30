@@ -12,8 +12,7 @@ main() {
     sudo dnf copr enable -y jdxcode/mise
     sudo dnf install -y mise
 
-    # Existing files that conflict, such as the default ~/.bashrc, are moved to
-    # ~/.local/state/mise/dotfiles-backups
+    # Replaces files that conflict, such as the default ~/.bashrc
     mise bootstrap --yes --force-dotfiles \
         --from "$repo" --from-dir ~/Git/dotfiles --config-dir home/.config/mise
 

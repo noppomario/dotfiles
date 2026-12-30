@@ -1,5 +1,5 @@
 # Machine setup, applied by `mise bootstrap`. Tools live in ../config.toml.
-min_version = "2026.12.19"
+min_version = "2026.12.9"
 
 [bootstrap.dnf.repos]
 mise = { copr = "jdxcode/mise" }

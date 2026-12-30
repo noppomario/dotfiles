@@ -16,8 +16,8 @@ curl -fsSL \
 ```
 
 `setup.sh` installs mise, clones this repository to `~/Git/dotfiles`, and runs
-`mise bootstrap`. Log out and back in when it finishes. Existing files that
-conflict are moved to `~/.local/state/mise/dotfiles-backups`.
+`mise bootstrap`. Log out and back in when it finishes. It replaces
+files that conflict, such as the default `~/.bashrc`.
 
 What gets installed is declared in
 [bootstrap.toml](home/.config/mise/conf.d/bootstrap.toml) (packages, repositories,
