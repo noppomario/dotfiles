@@ -15,7 +15,7 @@ uti = { copr = "noppomario/uti" }
 "dnf:mise" = "latest"
 "dnf:ripgrep" = "latest"
 "dnf:unzip" = "latest"
-"dnf:vim" = "latest"
+"dnf:vim-enhanced" = "latest"
 "dnf:zoxide" = "latest"
 # Desktop
 "dnf:code-insiders" = "latest"
@@ -27,8 +27,6 @@ uti = { copr = "noppomario/uti" }
 "dnf:uti" = "latest"
 "dnf:uti-daemon" = "latest"
 "flatpak:com.mattjakeman.ExtensionManager" = "latest"
-# Font casks install to ~/.local/share/fonts without Homebrew
-"brew-cask:font-udev-gothic" = "latest"
 
 [bootstrap.files."/etc/yum.repos.d/google-chrome.repo"]
 # Overrides the disabled repository that Fedora ships in /usr/share
@@ -90,7 +88,8 @@ unit = "claude-backup"
 description = "Set up what mise cannot declare"
 run = [
   "systemctl --user enable onedrive.service",
-  "uti --setup",
+  { task = "setup:uti" },
+  { task = "setup:fonts" },
   "command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash",
   { task = "setup:vim-plugins" },
   { task = "setup:claude-desktop" },
