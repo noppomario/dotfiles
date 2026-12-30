@@ -6,6 +6,7 @@ extensions=(
     appindicatorsupport@rgcjonas.gmail.com
     blur-my-shell@aunetx
     dash-to-panel@jderose9.github.com
+    just-perfection-desktop@just-perfection
     switchWorkSpace@sun.wxg@gmail.com
     tilingshell@ferrarodomenico.com
 )
@@ -46,6 +47,10 @@ overview-click-to-exit=true
 show-showdesktop-delay=0
 show-showdesktop-hover=true
 taskbar-locked=true
+
+# Bottom right. Leave its "panel" key alone: changing it breaks Dash to Panel
+[just-perfection]
+notification-banner-position=5
 
 [switchWorkSpace]
 switch-workspace=['<Super>Tab']
