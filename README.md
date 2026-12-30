@@ -31,10 +31,7 @@ timers) and [config.toml](home/.config/mise/config.toml) (development tools).
 mise run setup:ssh
 ```
 
-Creates a key for this machine, asks for the Mac mini's host and user names, and
-prints the public key. Existing keys and host entries stay as they are. Add the
-public key to `~/.ssh/authorized_keys` on the Mac mini, then run `ssh mac-mini`
-once to accept its host key.
+Creates this machine's SSH key and the host entry, and prints the public key.
 
 ### OneDrive Setup
 

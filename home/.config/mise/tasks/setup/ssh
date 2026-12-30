@@ -29,5 +29,5 @@ else
 fi
 
 echo
-echo "Add this line to ~/.ssh/authorized_keys on the Mac mini (see README.md):"
+echo "Add this line to ~/.ssh/authorized_keys on the Mac mini:"
 cat "$key.pub"
