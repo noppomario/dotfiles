@@ -62,6 +62,24 @@ gpgcheck=1
 gpgkey=https://cli.github.com/packages/githubcli-archive-keyring.asc
 """
 
+# Keep running with the lid closed on AC power. Takes effect after a reboot
+[bootstrap.directories."/etc/systemd/logind.conf.d"]
+
+[bootstrap.files."/etc/systemd/logind.conf.d/lid.conf"]
+content = """
+[Login]
+HandleLidSwitchExternalPower=ignore
+"""
+
+# Claude Desktop does not follow symlinks in its file browser, hence a bind mount.
+# Takes effect after a reboot
+[bootstrap.files."/etc/fstab"]
+id = "pc-notes"
+template = true
+block = """
+{{ env.HOME }}/OneDrive/pc-notes {{ env.HOME }}/claudework/pc-notes none bind,nofail,x-gvfs-hide 0 0
+"""
+
 [bootstrap.hooks]
 # The flatpak manager does not add remotes
 pre-packages = "command -v flatpak >/dev/null || sudo dnf install -y flatpak; flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"
@@ -87,6 +105,8 @@ unit = "claude-backup"
 [tasks.bootstrap]
 description = "Set up what mise cannot declare"
 run = [
+  # The mount in /etc/fstab would create it as root
+  "mkdir -p ~/OneDrive/pc-notes",
   "systemctl --user enable onedrive.service",
   "command -v uti >/dev/null || curl -fsSL https://github.com/noppomario/uti/releases/latest/download/install.sh | bash",
   { task = "setup:fonts" },
