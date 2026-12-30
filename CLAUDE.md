@@ -5,8 +5,9 @@ code in this repository.
 
 ## Overview
 
-Personal dotfiles for Fedora Linux, managed by chezmoi. Development tools are
-managed via mise ([dot_config/mise/config.toml](dot_config/mise/config.toml)).
+Personal dotfiles for Fedora Linux. chezmoi places the files; mise installs the
+development tools ([config.toml](dot_config/mise/config.toml)) and sets up the
+machine ([bootstrap.toml](dot_config/mise/conf.d/bootstrap.toml)).
 
 ## Key Commands
 
@@ -21,26 +22,31 @@ chezmoi apply                         # Apply to home directory
 mise use -g <tool-name>
 # After adding tools, always run: chezmoi add .config/mise/config.toml
 
-# Test configuration
+# Set up the machine from the applied mise config
+mise bootstrap --dry-run
+mise bootstrap
+
+# Test the committed state in a container
 bash ./test-chezmoi.sh
 ```
 
 ## Architecture
 
-- `.chezmoiscripts/`: Setup scripts (numbered prefixes control execution order)
-  - `run_once_before_*`: Run before applying dotfiles
-  - `run_once_after_*`: Run after applying dotfiles
+- `dot_config/mise/conf.d/bootstrap.toml`: Packages, dnf repositories, systemd
+  user units, and the `bootstrap` task
+- `dot_config/mise/tasks/setup/`: Setup that mise cannot declare. Runs on every
+  `mise bootstrap`, so each script must be safe to repeat
 - `dot_*`: Synced to home directory (dot_ prefix becomes .)
-- `dot_claude/`: Custom Claude Code skills (pr-workflow, markdown-fix)
+- `dot_claude/`: Claude Code settings and skills (pr-workflow)
 
 ## mise Version Policy
 
 Version pinning strategy for tools in `dot_config/mise/config.toml`:
 
-| Category          | Policy          | Examples                            |
-| ----------------- | --------------- | ----------------------------------- |
-| Language runtimes | Pin major.minor | `python`, `node`, `go`, `rust`      |
-| CLI tools         | Use latest      | `chezmoi`, `uv`, `markdownlint-cli2`|
+| Category          | Policy          | Examples                       |
+| ----------------- | --------------- | ------------------------------ |
+| Language runtimes | Pin major.minor | `python`, `node`, `go`, `rust` |
+| CLI tools         | Use latest      | `atuin`, `chezmoi`, `uv`       |
 
 Notes:
 

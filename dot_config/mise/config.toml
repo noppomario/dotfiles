@@ -3,17 +3,9 @@ atuin = "latest"
 bun = "1.4"
 chezmoi = "latest"
 go = "prefix:1.27"
-"go:golang.org/x/tools/gopls" = "latest"
 node = "26"
-"npm:@electron/asar" = "latest"
-"npm:@vscode/vsce" = "latest"
-"npm:electron" = "latest"
-"npm:markdownlint-cli2" = "latest"
-"npm:typescript" = "latest"
-"npm:yarn" = "latest"
-"pipx:pyright" = "latest"
 python = "3.14"
-rust = "1.99"
+rust = { version = "1.99", components = ["rust-analyzer", "rust-src"] }
 uv = "latest"
 
 [settings]

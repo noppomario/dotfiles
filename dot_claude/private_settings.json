@@ -14,7 +14,6 @@
       "Bash(cargo fmt:*)",
       "Bash(cargo search:*)",
       "Bash(cargo test:*)",
-      "Bash(markdownlint-cli2:*)",
 
       "Bash(ls:*)",
       "Bash(mkdir:*)",
@@ -66,33 +65,8 @@
       "Bash(sudo *)"
     ]
   },
-  "hooks": {
-    "Notification": [
-      {
-        "matcher": "permission_prompt",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/smart-notify.sh permission"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/smart-notify.sh complete"
-          }
-        ]
-      }
-    ]
-  },
   "enabledPlugins": {
-    "gopls-lsp@claude-plugins-official": true,
     "noppomario-mod@noppo-claudecode-plugins": true,
-    "pyright-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {

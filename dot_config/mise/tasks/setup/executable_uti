@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Enable the uti daemon and give it access to keyboard events"
+set -euo pipefail
+
+# `uti --setup` will do this. uti 0.11.1 and older ignore it and open the app.
+user=$(id -un)
+if [[ " $(id -nG "$user") " != *" input "* ]]; then
+    sudo usermod -aG input "$user"
+fi
+systemctl --user enable uti-daemon.service

@@ -1,13 +1,22 @@
 #!/bin/bash
+# Set up a fresh Fedora Workstation. Safe to run again.
 
-set -e
+set -euo pipefail
 
-echo "[INFO] Starting Fedora dotfiles setup..."
+# A function, so that an incomplete download runs nothing
+main() {
+    # A GitHub repository, or a local path when testing
+    local repo=${DOTFILES_REPO:-noppomario/dotfiles}
 
-# Initialize and apply dotfiles using chezmoi
-# (bootstrap binary is used once; mise manages chezmoi going forward)
-echo "[INFO] Initializing and applying dotfiles..."
-sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply noppomario/dotfiles
+    sudo dnf install -y git dnf5-plugins
+    sudo dnf copr enable -y jdxcode/mise
+    sudo dnf install -y mise
 
-echo "[SUCCESS] Setup completed!"
-echo "[INFO] Please restart your shell or run: source ~/.bashrc"
+    # Place the dotfiles, including the mise config, then set up the machine from it
+    mise exec chezmoi@latest -- chezmoi init --apply "$repo"
+    mise bootstrap --yes
+
+    echo "[SUCCESS] Setup completed. Log out and back in to finish."
+}
+
+main "$@"

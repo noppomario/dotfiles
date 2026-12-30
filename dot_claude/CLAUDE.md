@@ -107,9 +107,10 @@ Claude Codeの専用ツール（Glob, Grep, Read）で代替可能なBashコマ�
 
 ツールのインストール、`~/.config`等の設定変更、フォント追加、gsettings変更など環境に永続的な変更を加えた場合、作業の区切りで「dotfilesに反映するか」をユーザーに確認すること。
 
-- 承認されたら設定ファイルは `chezmoi add`、インストール手順は `.chezmoiscripts/run_once_*` スクリプトとして追加する
+- 承認されたら設定ファイルは `chezmoi add`、パッケージ等は `~/.config/mise/conf.d/bootstrap.toml`（宣言できない手順は `~/.config/mise/tasks/setup/`）に追加して `chezmoi add` する
 - アプリが自動生成する状態ファイル（ウィンドウ位置、キャッシュ等）は管理対象にしない
 - commit/pushはユーザーの指示があるまで行わない
+- 反映を見送る、または後日検討とした場合は、dotfilesプロジェクトへの通知用に、変更内容を1〜2文でまとめた `/send-to-project "dotfiles" <要約>` をコードブロックで提示する（送信はユーザーが行う）。秘密情報は含めない
 
 ## PC固有ノート
 

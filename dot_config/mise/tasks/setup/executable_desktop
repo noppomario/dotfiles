@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+#MISE description="Apply GNOME settings, English folder names and the charge limit"
+set -euo pipefail
+
+if [ -d "$HOME/ダウンロード" ] || [ -d "$HOME/ドキュメント" ]; then
+    LANG=C xdg-user-dirs-update --force
+fi
+
+wm=org.gnome.desktop.wm.keybindings
+gsettings set $wm switch-to-workspace-left "['<Control><Super>Left']"
+gsettings set $wm switch-to-workspace-right "['<Control><Super>Right']"
+gsettings set $wm switch-to-workspace-1 "['<Control><Super>Up']"
+gsettings set $wm switch-to-workspace-last "['<Control><Super>Down']"
+gsettings set $wm show-desktop "['<Super>d']"
+# Frees Super+Tab for the Switch Workspace extension
+gsettings set $wm switch-applications "['<Alt>Tab']"
+gsettings set $wm switch-applications-backward "['<Shift><Alt>Tab']"
+gsettings set org.gnome.shell.keybindings show-screenshot-ui "['<Super><Shift>s']"
+gsettings set org.gnome.settings-daemon.plugins.media-keys screensaver "['<Control><Alt>l']"
+
+editor=org.gnome.TextEditor
+gsettings set $editor show-line-numbers true
+gsettings set $editor highlight-current-line true
+gsettings set $editor show-map true
+
+gsettings set org.gnome.desktop.wm.preferences button-layout 'appmenu:minimize,maximize,close'
+# The keyboard comes first: Mozc uses the physical layout of the source above it
+gsettings set org.gnome.desktop.input-sources sources "[('xkb', 'jp'), ('ibus', 'mozc-jp')]"
+gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type nothing
+
+# "Preserve Battery Health" in GNOME Settings: stop charging at 80%
+battery=/org/freedesktop/UPower/devices/battery_BAT0
+supported=$(busctl --system get-property org.freedesktop.UPower $battery \
+    org.freedesktop.UPower.Device ChargeThresholdSupported 2>/dev/null || true)
+if [ "$supported" = "b true" ]; then
+    busctl --system call org.freedesktop.UPower $battery \
+        org.freedesktop.UPower.Device EnableChargeThreshold b true
+fi

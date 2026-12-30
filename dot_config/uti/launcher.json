@@ -1,18 +1,42 @@
 {
-  "commands": [
+  "items": [
     {
-      "id": "nautilus",
-      "name": "Files",
-      "command": "nautilus",
-      "args": ["--new-window"],
-      "historySource": {
-        "type": "recently-used",
-        "appName": "org.gnome.Nautilus"
-      }
+      "id": "637ad301-d398-435d-b458-24fd10a8af83",
+      "type": "apps"
+    },
+    {
+      "id": "9ec8be20-86ba-415e-8cb2-12630de0661c",
+      "type": "separator"
+    },
+    {
+      "id": "59beb07f-0364-4d65-bd90-cf0ba5a1a59b",
+      "type": "app",
+      "desktopId": "org.gnome.Nautilus.desktop"
+    },
+    {
+      "id": "a0654078-b340-4aee-af41-d6d0ac41a089",
+      "type": "app",
+      "desktopId": "org.gnome.Settings.desktop"
+    },
+    {
+      "id": "c088c9d4-0c31-4574-aefc-583b6d9d50ce",
+      "type": "app",
+      "desktopId": "google-chrome.desktop"
+    },
+    {
+      "id": "bb399d35-f380-4445-bc01-144d9c3612e1",
+      "type": "app",
+      "desktopId": "org.gnome.Software.desktop"
+    },
+    {
+      "id": "4be2e133-0be8-41a8-98c9-50b9b34890ba",
+      "type": "app",
+      "desktopId": "org.gnome.Ptyxis.desktop"
     },
     {
       "id": "gnome-text-editor",
-      "name": "Text Editor",
+      "type": "command",
+      "name": "テキストエディター",
       "command": "gnome-text-editor",
       "args": [],
       "historySource": {
@@ -22,7 +46,8 @@
     },
     {
       "id": "vscode-insiders",
-      "name": "VSCode",
+      "type": "command",
+      "name": "Visual Studio Code - Insiders",
       "command": "code-insiders",
       "args": [],
       "historySource": {
@@ -31,10 +56,82 @@
       }
     },
     {
-      "id": "ghostty",
-      "name": "Terminal",
-      "command": "ghostty",
-      "args": []
+      "id": "2471b49f-f8c9-42d7-aa17-4ed64511893c",
+      "type": "app",
+      "desktopId": "com.anthropic.Claude.desktop"
+    },
+    {
+      "id": "2c70e63e-5b50-4bd1-9d88-f028e357ee2b",
+      "type": "app",
+      "desktopId": "org.gnome.Boxes.desktop"
+    },
+    {
+      "id": "8369074e-b047-4ad2-9d8b-3d0fa6ef37c0",
+      "type": "separator"
+    },
+    {
+      "id": "b37ad0b8-009e-4624-99ab-1388d033727e",
+      "type": "directory",
+      "path": "~/Downloads"
+    },
+    {
+      "id": "8f882b43-ebac-450f-b6d4-8d685866a565",
+      "type": "directory",
+      "path": "~/OneDrive"
+    },
+    {
+      "id": "e80f566a-ce48-479d-90c7-b93a5925de36",
+      "type": "folder",
+      "name": "ツール類",
+      "children": [
+        {
+          "id": "5936f2c7-c321-41f6-94ba-ade45d9cfc20",
+          "type": "app",
+          "desktopId": "com.mattjakeman.ExtensionManager.desktop"
+        },
+        {
+          "id": "a312e2ee-59cc-4d5e-b2f0-105810d1f2cd",
+          "type": "app",
+          "desktopId": "org.gnome.tweaks.desktop"
+        },
+        {
+          "id": "9976d0f9-60dd-478d-bc99-88c347bd8a24",
+          "type": "app",
+          "desktopId": "org.remmina.Remmina.desktop"
+        },
+        {
+          "id": "a8ee6cf4-4ee0-4572-bd1f-19b97ff77a2c",
+          "type": "app",
+          "desktopId": "org.gnome.baobab.desktop"
+        }
+      ]
+    },
+    {
+      "id": "fd708a91-a093-4569-bc84-0544bd11af0e",
+      "type": "folder",
+      "name": "電源",
+      "children": [
+        {
+          "id": "fd6db20c-09b1-4d2d-b5bf-1032e945bcd5",
+          "type": "power",
+          "action": "logOut"
+        },
+        {
+          "id": "21376207-5690-46b9-b5b9-dd0d5a8577b5",
+          "type": "power",
+          "action": "restart"
+        },
+        {
+          "id": "7d509d00-6beb-4b6f-a9b0-8da9b549eea6",
+          "type": "power",
+          "action": "powerOff"
+        }
+      ]
+    },
+    {
+      "id": "9651148f-d8d8-487b-8b10-2df34747821a",
+      "type": "power",
+      "action": "lock"
     }
   ]
 }

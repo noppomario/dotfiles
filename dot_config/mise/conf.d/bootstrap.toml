@@ -1,0 +1,98 @@
+# Machine setup, applied by `mise bootstrap`. Tools live in ../config.toml.
+min_version = "2026.11.14"
+
+[bootstrap.dnf.repos]
+mise = { copr = "jdxcode/mise" }
+uti = { copr = "noppomario/uti" }
+
+[bootstrap.packages]
+# CLI
+"dnf:curl" = "latest"
+"dnf:fd-find" = "latest"
+"dnf:fzf" = "latest"
+"dnf:gh" = "latest"
+"dnf:git" = "latest"
+"dnf:mise" = "latest"
+"dnf:ripgrep" = "latest"
+"dnf:unzip" = "latest"
+"dnf:vim-enhanced" = "latest"
+"dnf:zoxide" = "latest"
+# Desktop
+"dnf:code-insiders" = "latest"
+"dnf:gnome-shell-extension-uti" = "latest"
+"dnf:gnome-tweaks" = "latest"
+"dnf:google-chrome-stable" = "latest"
+"dnf:ibus-mozc" = "latest"
+"dnf:onedrive" = "latest"
+"dnf:uti" = "latest"
+"dnf:uti-daemon" = "latest"
+"flatpak:com.mattjakeman.ExtensionManager" = "latest"
+
+[bootstrap.files."/etc/yum.repos.d/google-chrome.repo"]
+# Overrides the disabled repository that Fedora ships in /usr/share
+phase = "pre-packages"
+content = """
+[google-chrome]
+name=google-chrome
+baseurl=https://dl.google.com/linux/chrome/rpm/stable/x86_64
+enabled=1
+gpgcheck=1
+gpgkey=https://dl.google.com/linux/linux_signing_key.pub
+"""
+
+[bootstrap.files."/etc/yum.repos.d/vscode.repo"]
+phase = "pre-packages"
+content = """
+[code]
+name=Visual Studio Code
+baseurl=https://packages.microsoft.com/yumrepos/vscode
+enabled=1
+autorefresh=1
+type=rpm-md
+gpgcheck=1
+gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+"""
+
+[bootstrap.files."/etc/yum.repos.d/gh-cli.repo"]
+phase = "pre-packages"
+content = """
+[gh-cli]
+name=packages for the GitHub CLI
+baseurl=https://cli.github.com/packages/rpm
+enabled=1
+gpgcheck=1
+gpgkey=https://cli.github.com/packages/githubcli-archive-keyring.asc
+"""
+
+[bootstrap.hooks]
+# The flatpak manager does not add remotes
+pre-packages = "command -v flatpak >/dev/null || sudo dnf install -y flatpak; flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"
+
+[bootstrap.linux.systemd.units.claude-backup]
+description = "Ask and back up Claude Code transcripts to OneDrive"
+after = ["graphical-session.target"]
+type = "oneshot"
+exec_start = "~/.local/bin/claude-backup"
+start = false
+wanted_by = []
+
+[bootstrap.linux.systemd.units.claude-backup-daily]
+description = "Check daily (and shortly after login) whether a Claude Code backup is due"
+on_boot_sec = "2min"
+on_calendar = "daily"
+persistent = true
+unit = "claude-backup"
+
+# Runs on every `mise bootstrap`, so each step must be safe to repeat
+[tasks.bootstrap]
+description = "Set up what mise cannot declare"
+run = [
+  "systemctl --user enable onedrive.service",
+  { task = "setup:uti" },
+  { task = "setup:fonts" },
+  "command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash",
+  { task = "setup:vim-plugins" },
+  { task = "setup:claude-desktop" },
+  { task = "setup:desktop" },
+  { task = "setup:gnome-extensions" },
+]

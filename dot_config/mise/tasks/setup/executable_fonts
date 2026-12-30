@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+#MISE description="Install UDEV Gothic from its GitHub release"
+set -euo pipefail
+
+# Not a brew-cask package: mise would create /home/linuxbrew with sudo for it
+if [ -n "$(fc-list "UDEV Gothic")" ]; then
+    exit 0
+fi
+
+repo=https://github.com/yuru7/udev-gothic
+latest=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$repo/releases/latest")
+tag=${latest##*/}
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+curl -fsSL -o "$work/font.zip" "$repo/releases/download/$tag/UDEVGothic_$tag.zip"
+unzip -q "$work/font.zip" -d "$work"
+
+fonts="$HOME/.local/share/fonts/jp-mono"
+mkdir -p "$fonts"
+find "$work" -name 'UDEVGothic-*.ttf' -exec cp {} "$fonts/" \;
+fc-cache -f "$fonts"

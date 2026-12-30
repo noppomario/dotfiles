@@ -10,37 +10,19 @@ Personal dotfiles for Fedora Linux
 
 ## Setup
 
-### 1. Create config file (before running setup.sh)
-
 ```bash
-mkdir -p ~/.config/chezmoi
-cat > ~/.config/chezmoi/chezmoi.toml << 'EOF'
-[data]
-  ntfy_topic = "your-ntfy-topic"
-EOF
-```
-
-| Variable     | Used in                            | Description        |
-| ------------ | ---------------------------------- | ------------------ |
-| `ntfy_topic` | `dot_claude/hooks/smart-notify.sh` | ntfy.sh topic name |
-
-### 2. Run setup script
-
-```bash
-sudo dnf install -y curl
 curl -fsSL \
   https://raw.githubusercontent.com/noppomario/dotfiles/main/setup.sh | bash
 ```
 
+`setup.sh` installs mise, places the dotfiles with chezmoi, and runs
+`mise bootstrap`. Log out and back in when it finishes.
+
+What gets installed is declared in
+[bootstrap.toml](dot_config/mise/conf.d/bootstrap.toml) (packages, repositories,
+timers) and [config.toml](dot_config/mise/config.toml) (development tools).
+
 ## Post-Setup Steps
-
-### uti Setup
-
-After installation, log out and log back in to apply input group membership, then:
-
-```bash
-gnome-extensions enable uti@noppomario.github.io
-```
 
 ### OneDrive Setup
 
@@ -58,6 +40,9 @@ Japanese folders are automatically converted to English. Old Japanese folders ca
 be manually deleted if needed.
 
 ## Testing
+
+Runs `setup.sh` on the committed state of this checkout in a Fedora container.
+Steps that need a desktop session fail there.
 
 ```bash
 cd ~/.local/share/chezmoi
@@ -81,6 +66,12 @@ chezmoi re-add
 ```
 
 ### mise
+
+```bash
+# Apply changes to the machine setup
+mise bootstrap --dry-run
+mise bootstrap
+```
 
 ```bash
 # Add new dependency (install and use immediately / latest version)
