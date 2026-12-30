@@ -103,11 +103,12 @@ Claude Codeの専用ツール（Glob, Grep, Read）で代替可能なBashコマ�
 
 ## 開発環境変更のdotfiles反映
 
-このPCの環境はchezmoi（source: `~/.local/share/chezmoi`、リポジトリ: `noppomario/dotfiles`）とmiseで管理している。
+このPCの環境はmiseで管理している（リポジトリ: `noppomario/dotfiles`、checkout: `~/Git/dotfiles`）。`home/`以下の各ファイルが`~`の同じパスにリンクされているため、管理対象を編集するとリポジトリの差分になる。
 
 ツールのインストール、`~/.config`等の設定変更、フォント追加、gsettings変更など環境に永続的な変更を加えた場合、作業の区切りで「dotfilesに反映するか」をユーザーに確認すること。
 
-- 承認されたら設定ファイルは `chezmoi add`、パッケージ等は `~/.config/mise/conf.d/bootstrap.toml`（宣言できない手順は `~/.config/mise/tasks/setup/`）に追加して `chezmoi add` する
+- 承認されたら設定ファイルは `mise dot add --group home <path>`、パッケージ等は `~/.config/mise/conf.d/bootstrap.toml`（宣言できない手順は `~/.config/mise/tasks/setup/`）に追加する
+- `~/.claude/settings.json` だけはリンクではなくマージされる。共通の設定は `~/Git/dotfiles/home/.claude/settings.json` を編集して `mise dot apply` する
 - アプリが自動生成する状態ファイル（ウィンドウ位置、キャッシュ等）は管理対象にしない
 - commit/pushはユーザーの指示があるまで行わない
 - 反映を見送る、または後日検討とした場合は、dotfilesプロジェクトへの通知用に、変更内容を1〜2文でまとめた `/send-to-project "dotfiles" <要約>` をコードブロックで提示する（送信はユーザーが行う）。秘密情報は含めない

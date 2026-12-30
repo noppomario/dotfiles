@@ -1,0 +1,2 @@
+# Settings for one machine, read by mise next to the shared ones
+*.local.toml

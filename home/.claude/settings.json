@@ -57,7 +57,7 @@
 
       "Read(~/.cargo/registry/src/**)",
       "Read(~/.config/autostart/**)",
-      "Read(~/.local/share/chezmoi/**)",
+      "Read(~/Git/dotfiles/**)",
       "Read(//tmp/**)",
       "Read(//usr/bin/**)"
     ],

@@ -5,48 +5,48 @@ code in this repository.
 
 ## Overview
 
-Personal dotfiles for Fedora Linux. chezmoi places the files; mise installs the
-development tools ([config.toml](dot_config/mise/config.toml)) and sets up the
-machine ([bootstrap.toml](dot_config/mise/conf.d/bootstrap.toml)).
+Personal dotfiles for Fedora Linux, managed by mise.
 
 ## Key Commands
 
 ```bash
-# Edit and manage dotfiles
-chezmoi edit .bashrc
-chezmoi add .config/mise/config.toml  # Re-add manually edited files
-chezmoi diff                          # View changes
-chezmoi apply                         # Apply to home directory
+# Files under home/ are symlinked, so edits in ~ show up here as a Git diff
+mise dot status                       # Check for drift
+mise dot add --group home ~/.foorc    # Start managing a file
+mise dot apply                        # Apply after adding or merging files
 
-# Add development tools via mise
+# Add development tools
 mise use -g <tool-name>
-# After adding tools, always run: chezmoi add .config/mise/config.toml
 
-# Set up the machine from the applied mise config
+# Set up the machine
 mise bootstrap --dry-run
 mise bootstrap
 
 # Test the committed state in a container
-bash ./test-chezmoi.sh
+bash ./test-setup.sh
 ```
 
 ## Architecture
 
-- `dot_config/mise/conf.d/bootstrap.toml`: Packages, dnf repositories, systemd
-  user units, and the `bootstrap` task
-- `dot_config/mise/tasks/setup/`: Setup that mise cannot declare. Runs on every
-  `mise bootstrap`, so each script must be safe to repeat
-- `dot_*`: Synced to home directory (dot_ prefix becomes .)
-- `dot_claude/`: Claude Code settings and skills (pr-workflow)
+- `home/`: Linked to the same paths in `~`, file by file
+- `home/.config/mise/`: The global mise config, linked as a whole
+  - `config.toml`: Development tools
+  - `conf.d/bootstrap.toml`: Packages, dnf repositories, systemd user units, and
+    the `bootstrap` task
+  - `conf.d/dotfiles.toml`: How `home/` is deployed
+  - `tasks/setup/`: Setup that mise cannot declare. Runs on every
+    `mise bootstrap`, so each script must be safe to repeat
+- `home/.claude/settings.json`: Merged into `~/.claude/settings.json`, not
+  linked. Edit it here, then run `mise dot apply`
 
 ## mise Version Policy
 
-Version pinning strategy for tools in `dot_config/mise/config.toml`:
+Version pinning strategy for tools in `home/.config/mise/config.toml`:
 
 | Category          | Policy          | Examples                       |
 | ----------------- | --------------- | ------------------------------ |
 | Language runtimes | Pin major.minor | `python`, `node`, `go`, `rust` |
-| CLI tools         | Use latest      | `atuin`, `chezmoi`, `uv`       |
+| CLI tools         | Use latest      | `atuin`, `uv`                  |
 
 Notes:
 

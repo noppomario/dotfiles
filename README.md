@@ -15,12 +15,13 @@ curl -fsSL \
   https://raw.githubusercontent.com/noppomario/dotfiles/main/setup.sh | bash
 ```
 
-`setup.sh` installs mise, places the dotfiles with chezmoi, and runs
-`mise bootstrap`. Log out and back in when it finishes.
+`setup.sh` installs mise, clones this repository to `~/Git/dotfiles`, and runs
+`mise bootstrap`. Log out and back in when it finishes. Existing files that
+conflict are moved to `~/.local/state/mise/dotfiles-backups`.
 
 What gets installed is declared in
-[bootstrap.toml](dot_config/mise/conf.d/bootstrap.toml) (packages, repositories,
-timers) and [config.toml](dot_config/mise/config.toml) (development tools).
+[bootstrap.toml](home/.config/mise/conf.d/bootstrap.toml) (packages, repositories,
+timers) and [config.toml](home/.config/mise/config.toml) (development tools).
 
 ## Post-Setup Steps
 
@@ -45,25 +46,25 @@ Runs `setup.sh` on the committed state of this checkout in a Fedora container.
 Steps that need a desktop session fail there.
 
 ```bash
-cd ~/.local/share/chezmoi
-bash ./test-chezmoi.sh
+cd ~/Git/dotfiles
+bash ./test-setup.sh
 ```
 
 ## Cheat Sheet
 
-### chezmoi
+### Dotfiles
+
+Files under `home/` are linked to the same paths in `~`. Edit them in place,
+then commit in `~/Git/dotfiles`.
 
 ```bash
-# Edit files through chezmoi
-chezmoi edit .bashrc
-
-# Re-add directly edited files
-chezmoi add .config/mise/config.toml
-
-# Re-add All diff files
-chezmoi diff
-chezmoi re-add
+mise dot status                       # Check for drift
+mise dot add --group home ~/.foorc    # Start managing a file
+mise dot apply                        # Apply after adding or merging files
 ```
+
+`~/.claude/settings.json` is merged instead: edit
+`home/.claude/settings.json`, then run `mise dot apply`.
 
 ### mise
 
@@ -88,12 +89,6 @@ mise use -g npm:prettier
 # For **uv** install
 mise use -g pipx:<tool>
 ```
-
-> **Note:** After making these changes, always run:
->
-> ```bash
-> chezmoi re-add
-> ```
 
 ### bash alias
 

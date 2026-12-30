@@ -1,0 +1,13 @@
+# Links every file in ~/Git/dotfiles/home to the same path in ~
+
+[settings.dotfiles]
+root = "~/Git/dotfiles/home"
+
+[dotfile_groups.home]
+root = "~/Git/dotfiles/home"
+# setup.sh links ~/.config/mise as a whole; settings.json is merged below
+exclude = [".config/mise", ".claude/settings.json"]
+
+# Claude Code writes its own keys to this file, so mise owns only the shared ones
+[dotfiles]
+"~/.claude/settings.json/shared" = { merge = true, prune = true, permissions = "0600" }
