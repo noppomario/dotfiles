@@ -95,4 +95,5 @@ run = [
   { task = "setup:vim-plugins" },
   { task = "setup:claude-desktop" },
   { task = "setup:desktop" },
+  { task = "setup:gnome-extensions" },
 ]

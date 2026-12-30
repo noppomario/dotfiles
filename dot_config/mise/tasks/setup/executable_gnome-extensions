@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+#MISE description="Install, enable and configure GNOME Shell extensions"
+set -euo pipefail
+
+extensions=(
+    appindicatorsupport@rgcjonas.gmail.com
+    blur-my-shell@aunetx
+    dash-to-panel@jderose9.github.com
+    switchWorkSpace@sun.wxg@gmail.com
+    tilingshell@ferrarodomenico.com
+)
+
+# Installed for the user, as Extension Manager does, so GNOME updates them
+shell_version=$(gnome-shell --version | grep -oE '[0-9]+' | head -n1)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+for uuid in "${extensions[@]}"; do
+    [ ! -d "$HOME/.local/share/gnome-shell/extensions/$uuid" ] || continue
+    if curl -fsSL -o "$work/extension.zip" \
+        "https://extensions.gnome.org/download-extension/$uuid.shell-extension.zip?shell_version=$shell_version"; then
+        gnome-extensions install --force "$work/extension.zip"
+    else
+        echo "[WARNING] $uuid has no release for GNOME $shell_version"
+    fi
+done
+
+# `gnome-extensions enable` does not know new extensions until the next login
+enabled=$(gsettings get org.gnome.shell enabled-extensions)
+gsettings set org.gnome.shell enabled-extensions "$(
+    python3 - "$enabled" "${extensions[@]}" <<'PY'
+import ast
+import sys
+
+current = ast.literal_eval(sys.argv[1].removeprefix("@as "))
+print(current + [uuid for uuid in sys.argv[2:] if uuid not in current])
+PY
+)"
+
+dconf load /org/gnome/shell/extensions/ <<'EOF'
+[appindicator]
+compact-mode-enabled=false
+
+[dash-to-panel]
+hide-overview-on-startup=true
+overview-click-to-exit=true
+show-showdesktop-delay=0
+show-showdesktop-hover=true
+taskbar-locked=true
+
+[switchWorkSpace]
+switch-workspace=['<Super>Tab']
+switch-workspace-backward=['<Shift><Super>Tab']
+
+[tilingshell]
+cycle-layouts-backward=['<Shift>']
+enable-snap-assist=false
+enable-window-border=true
+inner-gaps=uint32 3
+layouts-json='[{"id":"4163324","tiles":[{"x":0,"y":0,"width":0.5,"height":1,"groups":[2]},{"x":0.5,"y":0,"width":0.5,"height":1,"groups":[2]}]}]'
+outer-gaps=uint32 3
+quarter-tiling-threshold=uint32 20
+EOF
+
+# Center the taskbar. Keyed by monitor number, not by the serial number that
+# Dash to Panel writes; keeps a layout that this machine already has
+positions=/org/gnome/shell/extensions/dash-to-panel/panel-element-positions
+if [ -z "$(dconf read $positions)" ]; then
+    dconf write $positions "$(
+        python3 - <<'PY'
+import json
+
+layout = [
+    ("leftBox", "stackedTL"),
+    ("activitiesButton", "stackedTL"),
+    ("centerBox", "centerMonitor"),
+    ("showAppsButton", "centerMonitor"),
+    ("taskbar", "centerMonitor"),
+    ("rightBox", "stackedBR"),
+    ("systemMenu", "stackedBR"),
+    ("dateMenu", "stackedBR"),
+    ("desktopButton", "stackedBR"),
+]
+panel = [{"element": e, "visible": True, "position": p} for e, p in layout]
+print(f"'{json.dumps({str(monitor): panel for monitor in range(4)})}'")
+PY
+    )"
+fi
