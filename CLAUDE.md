@@ -35,7 +35,8 @@ bash ./test-setup.sh
     the `bootstrap` task
   - `conf.d/dotfiles.toml`: How `home/` is deployed
   - `tasks/setup/`: Setup that mise cannot declare. Runs on every
-    `mise bootstrap`, so each script must be safe to repeat
+    `mise bootstrap`, so each script must be safe to repeat. `setup:ssh` asks for
+    input, so it is run by hand
 - `home/.claude/settings.json`: Merged into `~/.claude/settings.json`, not
   linked. Edit it here, then run `mise dot apply`
 
