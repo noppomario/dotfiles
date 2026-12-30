@@ -23,6 +23,8 @@ uti = { copr = "noppomario/uti" }
 "dnf:gnome-tweaks" = "latest"
 "dnf:google-chrome-stable" = "latest"
 "dnf:ibus-mozc" = "latest"
+# Katakana/Hiragana key to Ctrl+Alt+Shift+D, the dictation shortcut in Claude
+"dnf:input-remapper" = "latest"
 "dnf:onedrive" = "latest"
 "dnf:uti" = "latest"
 "dnf:uti-daemon" = "latest"
@@ -67,6 +69,8 @@ gpgkey=https://cli.github.com/packages/githubcli-archive-keyring.asc
 [bootstrap.hooks]
 # The flatpak manager does not add remotes
 pre-packages = "command -v flatpak >/dev/null || sudo dnf install -y flatpak; flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"
+
+[bootstrap.services.input-remapper]
 
 [bootstrap.linux.systemd.units.claude-backup]
 description = "Ask and back up Claude Code transcripts to OneDrive"

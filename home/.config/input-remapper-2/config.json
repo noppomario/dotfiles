@@ -1,0 +1,7 @@
+{
+    "version": "2.2.1",
+    "autoload": {
+        "Topre REALFORCE 112JP": "claude-dictation",
+        "AT Translated Set 2 keyboard": "claude-dictation"
+    }
+}
