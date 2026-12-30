@@ -84,11 +84,6 @@ alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
 
-# chezmoi
-# alias cheply='chezmoi apply'
-# alias brce='chezmoi edit ~/.bashrc'
-
-
 # VSCode
 function codeinsiders() {
     /usr/bin/code-insiders "$@"

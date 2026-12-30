@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+#MISE description="Create this machine's SSH key and the Mac mini host entry (asks for input)"
+set -euo pipefail
+
+key="$HOME/.ssh/id_ed25519"
+config="$HOME/.ssh/config"
+
+mkdir -p "$HOME/.ssh"
+chmod 700 "$HOME/.ssh"
+
+# One key per machine, so that a lost machine can be revoked on its own
+if [ ! -f "$key" ]; then
+    ssh-keygen -t ed25519 -f "$key" -C "$(hostname -s)-$(date +%F)"
+fi
+
+touch "$config"
+chmod 600 "$config"
+if grep -qiE '^[[:space:]]*Host[[:space:]](.*[[:space:]])?mac-mini([[:space:]]|$)' "$config"; then
+    echo "[INFO] $config already has mac-mini, leaving it as it is"
+else
+    # Not in the repository, which is public
+    read -rp "Mac mini host name (empty to skip): " host
+    if [ -n "$host" ]; then
+        read -rp "Mac mini user name: " user
+        [ -n "$user" ] || { echo "[ERROR] The user name is empty" >&2; exit 1; }
+        # The blank line keeps the entry apart from a last line without a newline
+        printf '\nHost mac-mini\n    HostName %s\n    User %s\n' "$host" "$user" >>"$config"
+    fi
+fi
+
+echo
+echo "Add this line to ~/.ssh/authorized_keys on the Mac mini:"
+cat "$key.pub"

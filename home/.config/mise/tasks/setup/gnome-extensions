@@ -6,6 +6,7 @@ extensions=(
     appindicatorsupport@rgcjonas.gmail.com
     blur-my-shell@aunetx
     dash-to-panel@jderose9.github.com
+    just-perfection-desktop@just-perfection
     switchWorkSpace@sun.wxg@gmail.com
     tilingshell@ferrarodomenico.com
 )
@@ -27,7 +28,7 @@ done
 # `gnome-extensions enable` does not know new extensions until the next login
 enabled=$(gsettings get org.gnome.shell enabled-extensions)
 gsettings set org.gnome.shell enabled-extensions "$(
-    python3 - "$enabled" "${extensions[@]}" uti@noppomario.github.io <<'PY'
+    python3 - "$enabled" "${extensions[@]}" <<'PY'
 import ast
 import sys
 
@@ -46,6 +47,10 @@ overview-click-to-exit=true
 show-showdesktop-delay=0
 show-showdesktop-hover=true
 taskbar-locked=true
+
+# Bottom right. Leave its "panel" key alone: changing it breaks Dash to Panel
+[just-perfection]
+notification-banner-position=5
 
 [switchWorkSpace]
 switch-workspace=['<Super>Tab']
