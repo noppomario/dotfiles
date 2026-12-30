@@ -25,39 +25,45 @@ fi
 unset rc
 eval "$(mise activate bash)"
 
-# ----- Basics -----
+# ----- 基本設定 -----
 
+# デフォルトエディタ設定
 export EDITOR=vim
 export VISUAL=vim
 
-# bind fails in non-interactive shells
+# 大文字・小文字を無視した補完（インタラクティブシェルでのみ実行）
 if [[ $- == *i* ]]; then
     bind 'set completion-ignore-case on' 2>/dev/null
 fi
 
+# 重複した履歴を削除してスッキリ管理
 HISTCONTROL=ignoredups:erasedups
 HISTSIZE=10000
 HISTFILESIZE=20000
 
+# 履歴にタイムスタンプを記録する
 export HISTTIMEFORMAT='%Y-%m-%d %H:%M:%S '
 
-# Write history after every command, not only on exit
+# コマンド履歴を即座にファイルに書き込む
 shopt -s histappend
 PROMPT_COMMAND='history -a'
 
-# Do not exit on an accidental Ctrl-D
+# 誤ってCtrl-Dを押した際に即座に終了しないようにする
 export IGNOREEOF=3
 
+# lessを見やすく
 export LESS='-RFiX'
 
+# grepをカラー表示に
 export GREP_OPTIONS='--color=auto'
 
-# Global npm install location
+# npmのグローバルインストール先を変更
 # export PATH="$HOME/.npm-global/bin:$PATH"
 
+# fzfのキーバインド有効化
 source /usr/share/fzf/shell/key-bindings.bash
 
-# ----- Aliases -----
+# ----- エイリアス設定 -----
 
 # util
 alias brc='source ~/.bashrc'
