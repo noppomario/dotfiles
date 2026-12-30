@@ -110,6 +110,7 @@ Claude Codeの専用ツール（Glob, Grep, Read）で代替可能なBashコマ�
 - 承認されたら設定ファイルは `chezmoi add`、パッケージ等は `~/.config/mise/conf.d/bootstrap.toml`（宣言できない手順は `~/.config/mise/tasks/setup/`）に追加して `chezmoi add` する
 - アプリが自動生成する状態ファイル（ウィンドウ位置、キャッシュ等）は管理対象にしない
 - commit/pushはユーザーの指示があるまで行わない
+- 反映を見送る、または後日検討とした場合は、dotfilesプロジェクトへの通知用に、変更内容を1〜2文でまとめた `/send-to-project "dotfiles" <要約>` をコードブロックで提示する（送信はユーザーが行う）。秘密情報は含めない
 
 ## PC固有ノート
 
