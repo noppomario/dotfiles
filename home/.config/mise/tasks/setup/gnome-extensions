@@ -28,7 +28,7 @@ done
 # `gnome-extensions enable` does not know new extensions until the next login
 enabled=$(gsettings get org.gnome.shell enabled-extensions)
 gsettings set org.gnome.shell enabled-extensions "$(
-    python3 - "$enabled" "${extensions[@]}" uti@noppomario.github.io <<'PY'
+    python3 - "$enabled" "${extensions[@]}" <<'PY'
 import ast
 import sys
 
