@@ -47,6 +47,7 @@ overview-click-to-exit=true
 show-showdesktop-delay=0
 show-showdesktop-hover=true
 taskbar-locked=true
+trans-use-custom-opacity=true
 
 # Bottom right. Leave its "panel" key alone: changing it breaks Dash to Panel
 [just-perfection]
