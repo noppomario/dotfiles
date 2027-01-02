@@ -31,7 +31,8 @@ timers) and [config.toml](home/.config/mise/config.toml) (development tools).
 mise run setup:ssh
 ```
 
-Creates this machine's SSH key and the host entry, and prints the public key.
+Creates this machine's SSH key, the host entry and the Remmina connection, and
+prints the public key.
 
 ### OneDrive Setup
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Create this machine's SSH key and the Mac mini host entry (asks for input)"
+#MISE description="Create this machine's SSH key and the Mac mini entries for SSH and Remmina (asks for input)"
 set -euo pipefail
 
 key="$HOME/.ssh/id_ed25519"
@@ -26,6 +26,16 @@ else
         # The blank line keeps the entry apart from a last line without a newline
         printf '\nHost mac-mini\n    HostName %s\n    User %s\n' "$host" "$user" >>"$config"
     fi
+fi
+
+# Remmina asks for the password on the first connection
+host=$(ssh -G mac-mini | awk '$1 == "hostname" { print $2 }')
+user=$(ssh -G mac-mini | awk '$1 == "user" { print $2 }')
+remmina="$HOME/.local/share/remmina"
+if [ "$host" != mac-mini ] && ! grep -qsixF "server=$host" "$remmina"/*.remmina; then
+    mkdir -p "$remmina"
+    printf '[remmina]\nname=mac-mini\nprotocol=VNC\nserver=%s\nusername=%s\ncolordepth=32\nquality=2\nviewmode=1\nwindow_maximize=1\n' \
+        "$host" "$user" >"$remmina/mac-mini.remmina"
 fi
 
 echo

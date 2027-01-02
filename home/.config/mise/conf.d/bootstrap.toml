@@ -24,6 +24,8 @@ mise = { copr = "jdxcode/mise" }
 # Katakana/Hiragana key to Ctrl+Alt+Shift+D, the dictation shortcut in Claude
 "dnf:input-remapper" = "latest"
 "dnf:onedrive" = "latest"
+"dnf:remmina" = "latest"
+"dnf:solaar" = "latest"
 "flatpak:com.mattjakeman.ExtensionManager" = "latest"
 
 [bootstrap.files."/etc/yum.repos.d/google-chrome.repo"]

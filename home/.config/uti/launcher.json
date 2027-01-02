@@ -61,6 +61,11 @@
       "desktopId": "com.anthropic.Claude.desktop"
     },
     {
+      "id": "c56b6800-c94c-46e0-9150-3e98def44428",
+      "type": "app",
+      "desktopId": "org.remmina.Remmina.desktop"
+    },
+    {
       "id": "2c70e63e-5b50-4bd1-9d88-f028e357ee2b",
       "type": "app",
       "desktopId": "org.gnome.Boxes.desktop"
